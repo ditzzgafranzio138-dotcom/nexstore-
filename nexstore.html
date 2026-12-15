@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXSTORE - Premium Digital Store</title>
+<style>
+:root{--line:rgba(255,255,255,.16);--blue:#69a7ff;--muted:#aab8d1}
+*{box-sizing:border-box}
+body{margin:0;color:#f4f7ff;font-family:Arial,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,#194c82 0,transparent 38%),radial-gradient(ellipse at 90% 70%,#40276e 0,transparent 35%),linear-gradient(135deg,#070d19,#101a30 60%,#090d1b)}
+button{cursor:pointer;font-weight:bold;color:white;border:1px solid var(--line);border-radius:13px;padding:12px 16px;background:#ffffff16;transition:.2s}
+button:hover{background:#ffffff30;transform:translateY(-1px)}
+input,select{width:100%;padding:13px 14px;margin:7px 0 15px;background:#0c1830;color:white;border:1px solid var(--line);border-radius:12px;outline:none}
+select option{background:#101a30}label{font-size:13px;color:#c3d0e7}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:17px 6%;background:#0b1425e8;border-bottom:1px solid var(--line);backdrop-filter:blur(22px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}
+.admin-button{background:linear-gradient(120deg,#2767d8,#744be4)}
+.hero{text-align:center;padding:75px 20px 55px}.tag{display:inline-block;padding:9px 15px;border-radius:30px;background:#ffffff12;border:1px solid var(--line);font-size:12px;color:#b9d7ff}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:22px 0 12px}.hero h1 span{background:linear-gradient(90deg,#83c4ff,#bba2ff);color:transparent;background-clip:text}
+.hero p{color:var(--muted);line-height:1.7}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.primary{background:linear-gradient(110deg,#2779e9,#7655e8);border:0}
+.container{max-width:1150px;margin:auto;padding:25px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:25px 0 70px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border:1px solid var(--line);backdrop-filter:blur(20px);box-shadow:0 15px 45px #0004;border-radius:23px}
+.product{padding:19px;transition:.25s}.product:hover{transform:translateY(-6px);border-color:#78baff88}
+.product-image{height:155px;border-radius:17px;background:#ffffff0b;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:17px}
+.type-tag{font-size:11px;padding:7px 10px;border-radius:20px;background:#4a7edb44;color:#b8d6ff}
+.product h3{margin:15px 0 8px}.product-desc{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px}
+.price{font-size:23px;font-weight:900;color:#92c2ff;margin:15px 0}.admin-number{font-size:12px;color:#aebbd2;margin:12px 0}
+.buy{width:100%;background:linear-gradient(110deg,#2478e9,#7652df);border:0}
+.modal{display:none;position:fixed;inset:0;background:#020612d9;z-index:20;align-items:center;justify-content:center;padding:14px}
+.modal-box{width:100%;max-width:760px;max-height:93vh;overflow:auto;padding:24px}.login-box{max-width:390px}.close{float:right}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button.active{background:#386fcd}
+.admin-section{display:none}.admin-section.active{display:block}
+.item-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px;margin:12px 0}
+.small{padding:8px 11px;font-size:12px}.danger{background:#a92e47}.success{background:#14784c}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .full{grid-column:1/-1}
+.panel-fields{display:none;padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff09;margin-bottom:15px}
+.receipt{padding:22px;border:1px dashed #ffffff60;border-radius:16px;background:#ffffff08}.receipt h2{text-align:center}
+.receipt-line{display:flex;justify-content:space-between;gap:12px;margin:13px 0;font-size:14px}
+.receipt-total{font-size:22px;color:#90c3ff;font-weight:bold}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+footer{text-align:center;color:#9aaac4;padding:35px}
+@media(max-width:560px){header{padding:15px}.logo{font-size:20px}.hero{padding:55px 15px 35px}.container{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">NEX<span>STORE</span></div><button class="admin-button" onclick="openLogin()">⚙ ADMIN</button></header>
+<section class="hero"><div class="tag">✦ PREMIUM DIGITAL STORE</div><h1>Upgrade Your <span>Digital Life.</span></h1><p>Temukan produk digital dan panel Pterodactyl favoritmu.<br>Praktis dan langsung terhubung dengan admin.</p><div class="hero-actions"><button class="primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Produk</button><button onclick="window.open('https://wa.me/6287899283027','_blank')">Hubungi Admin</button></div></section>
+<main class="container" id="catalog"><h2>Produk Pilihan</h2><p class="muted">Pilih produk yang kamu inginkan.</p><div class="products" id="productList"></div></main>
+<footer>© 2026 NEXSTORE · Premium Digital Experience</footer>
+
+<div class="modal" id="loginModal"><div class="modal-box glass login-box"><button class="close" onclick="closeModal('loginModal')">✕</button><h2>Admin Login</h2><p class="muted">Masuk untuk mengelola NEXSTORE.</p><label>Username</label><input id="username" placeholder="Username"><label>Password</label><input id="password" type="password" placeholder="Password"><button class="primary" style="width:100%" onclick="login()">Masuk Dashboard</button><p id="loginError" style="color:#ff8a9d"></p></div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box glass"><button class="close" onclick="closeModal('adminModal')">✕</button><h2>Dashboard NEXSTORE</h2><p class="muted">Kelola katalog dan pesanan toko.</p><div class="tabs"><button class="active" onclick="showTab('productsTab',this)">Produk</button><button onclick="showTab('ordersTab',this)">Pesanan</button><button onclick="logout()">Logout</button></div>
+<section class="admin-section active" id="productsTab"><h3 id="formTitle">Tambah Produk Baru</h3><input type="hidden" id="editId"><label>Jenis Produk</label><select id="pType" onchange="togglePanelFields()"><option value="biasa">Produk Biasa</option><option value="panel">Panel Pterodactyl</option></select>
+<div class="form-grid"><div class="full"><label>Nama Produk</label><input id="pName" placeholder="Contoh: Panel Pterodactyl 2GB"></div><div><label>Kategori</label><input id="pCategory" placeholder="Contoh: Hosting"></div><div><label>Harga (Rupiah)</label><input id="pPrice" type="number" min="0" placeholder="25000"></div><div><label>Emoji Produk</label><input id="pImage" placeholder="🖥️"></div><div><label>Deskripsi</label><input id="pDescription" placeholder="Deskripsi singkat"></div></div>
+<div class="panel-fields" id="panelFields"><h3>⚡ Spesifikasi Panel</h3><label>RAM</label><input id="pRam" placeholder="Contoh: 2 GB"><label>CPU</label><input id="pCpu" placeholder="Contoh: 100%"><label>Disk</label><input id="pDisk" placeholder="Contoh: 5 GB"><p class="muted">Spesifikasi otomatis dimasukkan ke format pesanan pembeli.</p></div>
+<button class="primary" onclick="saveProduct()">Simpan Produk</button> <button onclick="resetForm()">Reset</button><div id="adminProducts"></div></section>
+<section class="admin-section" id="ordersTab"><h3>Daftar Pesanan</h3><div id="orderList"></div></section></div></div>
+
+<div class="modal" id="receiptModal"><div class="modal-box glass" style="max-width:470px"><button class="close" onclick="closeModal('receiptModal')">✕</button><div class="receipt" id="receiptContent"></div><p class="muted">Struk ini adalah bukti pemesanan, bukan bukti pembayaran lunas.</p><button class="primary" style="width:100%" onclick="sendWhatsApp()">Kirim Pesanan ke WhatsApp</button><button style="width:100%;margin-top:10px" onclick="closeModal('receiptModal')">Tutup</button></div></div>
+
+<script>
+const WA_ADMIN="6287899283027";
+let products=JSON.parse(localStorage.getItem("nex_products"))||[
+{id:1,type:"panel",name:"Panel Pterodactyl 2GB",category:"Panel Pterodactyl",price:10000,image:"🖥️",description:"Panel server untuk kebutuhan hosting.",ram:"2 GB",cpu:"100%",disk:"5 GB"},
+{id:2,type:"biasa",name:"Produk Digital Premium",category:"Digital",price:25000,image:"⭐",description:"Produk digital pilihan."}
+];
+let orders=JSON.parse(localStorage.getItem("nex_orders"))||[];
+let currentWhatsApp="";
+
+function saveData(){localStorage.setItem("nex_products",JSON.stringify(products));localStorage.setItem("nex_orders",JSON.stringify(orders))}
+function rupiah(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isPanel(p){return p.type==="panel"}
+
+function renderProducts(){
+ const el=document.getElementById("productList");
+ el.innerHTML=products.map(p=>`<article class="product glass"><div class="product-image">${safe(p.image||"📦")}</div><span class="type-tag">${isPanel(p)?"⚡ PANEL PTERODACTYL":"✦ PRODUK BIASA"}</span><h3>${safe(p.name)}</h3><p class="product-desc">${safe(p.description||"Produk pilihan NEXSTORE.")}</p>${isPanel(p)?`<p class="muted">RAM ${safe(p.ram)} · CPU ${safe(p.cpu)} · Disk ${safe(p.disk)}</p>`:""}<div class="price">${rupiah(p.price)}</div><div class="admin-number">Admin WhatsApp: 087899283027</div><button class="buy" onclick="buy(${p.id})">Beli Sekarang →</button></article>`).join("")||"<p>Belum ada produk tersedia.</p>";
+}
+function makeOrderNumber(){return "NEX-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+function makeCredentials(){
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+ function randomString(n){const bytes=new Uint8Array(n);crypto.getRandomValues(bytes);return Array.from(bytes,b=>chars[b%chars.length]).join("")}
+ return {username:"nex_"+randomString(7).toLowerCase(),password:randomString(12)+"!"};
+}
+function buy(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const panel=isPanel(p),credentials=panel?makeCredentials():null;
+ const order={id:makeOrderNumber(),productId:p.id,name:p.name,type:p.type,price:p.price,date:new Date().toLocaleString("id-ID"),status:"Menunggu pembayaran",ram:p.ram||"",cpu:p.cpu||"",disk:p.disk||"",username:credentials?.username||"",password:credentials?.password||""};
+ orders.unshift(order);saveData();
+ let message=`🛒 PESANAN BARU NEXSTORE\n\nNomor pesanan: ${order.id}\nProduk: ${p.name}\nHarga: ${rupiah(p.price)}\nTanggal: ${order.date}\n`;
+ if(panel){message+=`\n⚡ FORMAT PEMBUATAN PANEL PTERODACTYL\nRAM: ${p.ram}\nCPU: ${p.cpu}\nDISK: ${p.disk}\n\nUsername usulan: ${order.username}\nPassword usulan: ${order.password}\n\nMohon buatkan akun panel sesuai spesifikasi tersebut dan kirim detail akses panel yang aktif kepada saya.`}
+ else{message+="\nMohon konfirmasi pesanan produk biasa saya."}
+ message+="\n\nTerima kasih.";
+ currentWhatsApp="https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(message);
+ showReceipt(order);
+}
+function showReceipt(o){
+ document.getElementById("receiptContent").innerHTML=`<h2>NEXSTORE</h2><p style="text-align:center">✦ STRUK PEMBELIAN ✦</p><hr style="border-color:#ffffff30"><div class="receipt-line"><span>No. Pesanan</span><b>${safe(o.id)}</b></div><div class="receipt-line"><span>Tanggal</span><b>${safe(o.date)}</b></div><hr style="border-color:#ffffff30"><div class="receipt-line"><span>Produk</span><b>${safe(o.name)}</b></div><div class="receipt-line"><span>Jenis</span><b>${o.type==="panel"?"Panel Pterodactyl":"Produk Biasa"}</b></div>${o.type==="panel"?`<div class="receipt-line"><span>RAM</span><b>${safe(o.ram)}</b></div><div class="receipt-line"><span>CPU</span><b>${safe(o.cpu)}</b></div><div class="receipt-line"><span>Disk</span><b>${safe(o.disk)}</b></div><hr style="border-color:#ffffff30"><p><b>Format akun usulan</b></p><div class="receipt-line"><span>Username</span><b>${safe(o.username)}</b></div><div class="receipt-line"><span>Password</span><b>${safe(o.password)}</b></div>`:""}<hr style="border-color:#ffffff30"><div class="receipt-line"><span>Total</span><span class="receipt-total">${rupiah(o.price)}</span></div><div class="receipt-line"><span>Status</span><b>Menunggu pembayaran</b></div>`;
+ document.getElementById("receiptModal").style.display="flex";
+}
+function sendWhatsApp(){if(currentWhatsApp)window.location.href=currentWhatsApp}
+function openLogin(){document.getElementById("loginModal").style.display="flex"}
+function closeModal(id){document.getElementById(id).style.display="none"}
+function login(){
+ if(document.getElementById("username").value==="admin"&&document.getElementById("password").value==="admin123"){closeModal("loginModal");document.getElementById("adminModal").style.display="flex";renderAdmin()}
+ else document.getElementById("loginError").textContent="Username atau password salah.";
+}
+function logout(){closeModal("adminModal")}
+function showTab(id,button){document.querySelectorAll(".admin-section").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));button.classList.add("active");renderAdmin()}
+function togglePanelFields(){document.getElementById("panelFields").style.display=document.getElementById("pType").value==="panel"?"block":"none"}
+function resetForm(){["editId","pName","pCategory","pPrice","pImage","pDescription","pRam","pCpu","pDisk"].forEach(id=>document.getElementById(id).value="");document.getElementById("pType").value="biasa";document.getElementById("formTitle").textContent="Tambah Produk Baru";togglePanelFields()}
+function saveProduct(){
+ const id=document.getElementById("editId").value,type=document.getElementById("pType").value,name=document.getElementById("pName").value.trim(),category=document.getElementById("pCategory").value.trim(),price=Number(document.getElementById("pPrice").value),image=document.getElementById("pImage").value.trim()||"📦",description=document.getElementById("pDescription").value.trim(),ram=document.getElementById("pRam").value.trim(),cpu=document.getElementById("pCpu").value.trim(),disk=document.getElementById("pDisk").value.trim();
+ if(!name||!category||!price||price<0){alert("Lengkapi nama, kategori, dan harga.");return}
+ if(type==="panel"&&(!ram||!cpu||!disk)){alert("Lengkapi RAM, CPU, dan Disk panel.");return}
+ const data={type,name,category,price,image,description,ram,cpu,disk};
+ if(id){const p=products.find(x=>x.id===Number(id));if(p)Object.assign(p,data)}
+ else products.push({id:Date.now(),...data});
+ saveData();resetForm();renderAdmin();renderProducts();alert("Produk berhasil disimpan!");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("editId").value=p.id;document.getElementById("pType").value=p.type;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pImage").value=p.image;document.getElementById("pDescription").value=p.description||"";document.getElementById("pRam").value=p.ram||"";document.getElementById("pCpu").value=p.cpu||"";document.getElementById("pDisk").value=p.disk||"";document.getElementById("formTitle").textContent="Edit Produk";togglePanelFields();
+}
+function deleteProduct(id){if(!confirm("Hapus produk ini?"))return;products=products.filter(p=>p.id!==id);saveData();renderAdmin();renderProducts()}
+function markSuccess(id){
+ const o=orders.find(x=>x.id===id);if(!o||o.status==="Sukses")return;
+ if(!confirm("Pastikan pembayaran diterima dan pesanan sudah diproses. Tandai sukses?"))return;
+ o.status="Sukses";o.completedAt=new Date().toLocaleString("id-ID");
+ if(o.type!=="panel")products=products.filter(p=>p.id!==o.productId);
+ saveData();renderAdmin();renderProducts();
+ alert(o.type==="panel"?"Pesanan panel sukses. Produk panel tetap tersedia.":"Pesanan sukses. Produk biasa dihapus dari katalog.");
+}
+function deleteOrder(id){if(!confirm("Hapus catatan pesanan?"))return;orders=orders.filter(o=>o.id!==id);saveData();renderAdmin()}
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="item-row glass"><div><b>${safe(p.image)} ${safe(p.name)}</b><br><small class="muted">${p.type==="panel"?"Panel Pterodactyl":"Produk Biasa"} · ${rupiah(p.price)}</small></div><div><button class="small" onclick="editProduct(${p.id})">Edit</button> <button class="small danger" onclick="deleteProduct(${p.id})">Hapus</button></div></div>`).join("")||"<p>Belum ada produk.</p>";
+ document.getElementById("orderList").innerHTML=orders.map(o=>`<div class="item-row glass"><div style="min-width:210px;flex:1"><b>${safe(o.name)}</b><br><small class="muted">${safe(o.id)} · ${rupiah(o.price)}</small><br><small class="muted">${safe(o.date)}</small><br><b style="color:${o.status==="Sukses"?"#6debb0":"#ffd17c"}">${safe(o.status)}</b>${o.type==="panel"?`<br><small class="muted">RAM ${safe(o.ram)} · CPU ${safe(o.cpu)} · Disk ${safe(o.disk)}</small><br><small class="muted">Username usulan: ${safe(o.username)}</small><br><small class="muted">Password usulan: ${safe(o.password)}</small>`:""}</div><div>${o.status!=="Sukses"?`<button class="small success" onclick="markSuccess('${o.id}')">Sukses</button>`:""} <button class="small danger" onclick="deleteOrder('${o.id}')">Hapus</button></div></div>`).join("")||"<p>Belum ada pesanan.</p>";
+}
+renderProducts();togglePanelFields();
+</script>
+</body>
+</html>
